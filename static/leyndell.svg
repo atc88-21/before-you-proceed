@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300">
+<defs>
+<linearGradient id="day" x2="0" y2="1"><stop stop-color="#d39c56"/><stop offset=".7" stop-color="#fff0bd"/><stop offset="1" stop-color="#bd8846"/></linearGradient>
+<path id="tower" d="M0 0V-60H-3V-67H0Q0-82 10-92L12-117 14-92Q24-82 24-67H27V-60H24V0Z"/>
+<path id="viaduct" fill-rule="evenodd" d="M0 0H70V120H0ZM10 122H60V67Q60 38 35 31 10 38 10 67Z"/>
+</defs>
+<path fill="url(#day)" d="M0 0H600V300H0Z"/>
+<circle fill="#fff4c8" cx="211" cy="96" r="52"/>
+<circle fill="none" stroke="#fff4c8" cx="211" cy="96" r="62"/>
+<path fill="#e6ba72" d="M0 46 79 95 119 77 207 145 318 128 360 87 396 101 475 54 549 90 600 15V232H0Z"/>
+<g fill="#c4934f"><path d="M0 141 109 133 174 169 230 158 328 169 500 127 600 74V280H0Z"/><use href="#tower" x="110" y="167"/><use href="#tower" x="415" y="162"/><use href="#tower" x="461" y="151"/></g>
+<g fill="#90683e"><use href="#tower" transform="translate(265 190) scale(1.2)"/><use href="#tower" transform="translate(301 210) scale(1.7)"/><use href="#tower" x="354" y="167"/><use href="#tower" x="392" y="197"/><path d="M173 220 254 149 319 133 427 153 523 225Z"/></g>
+<g fill="#5e4c33"><use href="#tower" transform="translate(19 204) scale(1.5)"/><use href="#tower" x="128" y="246"/><use href="#tower" x="502" y="223"/><path d="M0 180 81 172 112 220 178 252 242 300H0ZM600 116 549 145 501 190 341 300H600Z"/></g>
+<g fill="#383321"><path d="M0 182H600V192H0Z"/><use href="#viaduct" x="92" y="197"/><use href="#viaduct" x="162" y="197"/><use href="#viaduct" x="232" y="197"/><use href="#viaduct" x="302" y="197"/><use href="#viaduct" x="372" y="197"/><use href="#viaduct" x="442" y="197"/><path d="M0 151 89 199 109 273 225 300H0ZM600 182 514 190 477 253 371 300H600Z"/></g>
+</svg>

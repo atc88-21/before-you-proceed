@@ -1,0 +1,55 @@
+{% extends "layout.html" %}
+{% from "cards.html" import card, mystery %}
+{% block content %}
+<div class="journal">
+  <div class="row"><a class="link" href="/">← All regions</a>
+    {% if area.inside %}<a class="link" href="/region/{{ area.inside }}">Back to {{ places[area.inside].name }}</a>{% endif %}
+  </div>
+  <div class="banner">
+    <img alt="" src="/static/{{ area.art or places[area.inside].art }}.svg">
+    <div><span class="eyebrow">{% if area.inside %}{{ places[area.inside].name }} &nbsp; / &nbsp; Local area{% else %}Region notes{% endif %}</span>
+    <h1>{{ area.name }}</h1></div>
+  </div>
+  {% if area.step %}
+  <div class="decision">
+    <h2>{{ area.title }}</h2>
+    {% if code == '11' %}<p>Defeating this boss can end unfinished requests. Check on the residents first.</p>{% endif %}
+    <p class="saved" data-step="{{ area.step }}" hidden></p>
+    <a href="/check/{{ code }}" class="primary">Check this decision →</a>
+  </div>
+  {% endif %}
+  {% if local %}
+  <h2>In this region</h2>
+  <div class="subcards">
+    {% for key in local %}
+      {% if key in found %}{{ card(key,places[key],True) }}{% else %}{{ mystery(key,places[key],True) }}{% endif %}
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% if gates %}
+  <h2>Travel milestones</h2>
+  <p class="note">Confirm only what you’ve done in the game. This opens a clue and keeps the destination hidden.</p>
+  {% for key, gate in gates.items() %}
+  <form class="milestone" action="/record/g{{ key }}" method="post">
+    <span>{{ gate }}</span><button class="outline">Confirm</button>
+  </form>
+  {% endfor %}
+  {% endif %}
+  {% if nearby %}
+  <h2>Beyond this region</h2>
+  <div class="subcards">
+    {% for key in nearby %}
+      {% if key in found %}{{ card(key,places[key],True) }}{% else %}{{ mystery(key,places[key],True) }}{% endif %}
+    {% endfor %}
+  </div>
+  {% endif %}
+  <h2>Field notes</h2>
+  <details><summary>One hint</summary><p>{{ area.hint }}</p></details>
+  <details><summary>Guide links · may contain spoilers</summary>
+    {% for source in (area.guide,area.other) if source %}
+    <p><a target="_blank" rel="noopener noreferrer" href="{{ source[1] }}">{{ source[0] }} ↗</a></p>
+    {% endfor %}
+  </details>
+  <p class="note">An unlisted route or decision may still have consequences.</p>
+</div>
+{% endblock %}

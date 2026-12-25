@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="narrow">
+  <div class="row"><a class="link" href="/">← All regions</a><a class="link" href="/region/{{ code }}">Back to area</a></div>
+  <section>
+    <p class="eyebrow">{{ area.name }} &nbsp; / &nbsp; {{ record.kind }}</p>
+    <h1>{{ area.title }}</h1>
+    <form method="post" data-step="{{ area.step }}" autocomplete="off">
+      {% for field, label in [('action', record.action), ('collected',record.goal or 'Did you get this reward on this run?')] %}
+        <fieldset>
+          <legend>{{ label }}</legend>
+          <div class="choices">
+            {% for choice in answers %}
+            <label><input type="radio" name="{{ field }}" value="{{ choice }}" {% if choice=='Unsure' %}checked{% endif %}><span>{{ choice }}</span></label>
+            {% endfor %}
+          </div>
+          {% if field == 'action' and area.step != 'handoff' %}
+          <details><summary>Which boss? (spoiler)</summary><p>{% if area.step == 'capital' %}Maliketh{% else %}Rykard{% endif %}</p></details>
+          {% endif %}
+        </fieldset>
+      {% endfor %}
+      <button class="primary">Check this decision &nbsp; →</button>
+      <p class="note">Unsure is fine. You can still get a hint.</p>
+    </form>
+  </section>
+  <a class="link" href="/region/other">My decision isn’t listed →</a>
+</div>
+{% endblock %}
