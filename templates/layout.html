@@ -18,7 +18,7 @@
     </svg>
     Before You Proceed
   </a>
-  <form id="reset-form" data-start="{{ found|length }}" action="/reset" method="post">
+  <form id="reset-form" data-start="{{ found|length }}" data-notes="{{ notes|length }}" action="/reset" method="post">
     <button id="reset" type="submit" hidden>Reset progress</button>
   </form>
 </div></header>

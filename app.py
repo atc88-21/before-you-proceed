@@ -4,6 +4,7 @@ from flask import Flask, request, render_template, redirect, url_for
 from checkpoints import checkpoints, check_route
 from places import places
 from discovery import trails, valid_history
+from limgrave import leads, read_notes, review
 
 app = Flask(__name__)
 cookie = "byp_trails_v2"
@@ -12,6 +13,10 @@ answers = ["No", "Yes", "Unsure"]
 
 def history():
     return valid_history(request.cookies.get(cookie, "").split("."))
+
+
+def limgrave_notes():
+    return read_notes(request.cookies.get("byp_limgrave", ""))
 
 
 def remember(found, destination):
@@ -32,7 +37,7 @@ def fresh_pages(response):
 @app.context_processor
 def journal():
     found = history()
-    return dict(found=found, places=places)
+    return dict(found=found, places=places, notes=limgrave_notes())
 
 
 @app.route("/")
@@ -76,7 +81,31 @@ def undo():
 
 @app.post("/reset")
 def reset():
-    return remember(["01"], url_for("home"))
+    response = remember(["01"], url_for("home"))
+    response.delete_cookie("byp_limgrave")
+    return response
+
+
+@app.post("/limgrave/<key>")
+def update_note(key):
+    answer = request.form.get("answer")
+    if key not in leads or answer not in leads[key]["options"]:
+        return render_template("unknown.html", title="Check your answer",
+                               message="Choose one of the options on the card."), 400
+
+    notes = limgrave_notes()
+    if answer == "open":
+        notes.pop(key, None)
+    else:
+        notes[key] = answer
+
+    # Return to the card without resubmitting the form on refresh.
+    destination = url_for("region", code="01", focus=key, _anchor="lead-" + key)
+    response = redirect(destination, code=303)
+    saved = ".".join(item + "-" + state for item, state in notes.items())
+    response.set_cookie("byp_limgrave", saved, max_age=31536000,
+                        httponly=True, samesite="Lax")
+    return response
 
 
 @app.route("/region/<code>")
@@ -92,7 +121,11 @@ def region(code):
             if "g" + key not in found:
                 gates[key] = location["gate"]
     nearby = [key for key in trails(found) if places[key].get("from") == code]
+    focus = request.args.get("focus")
+    if focus not in leads and focus != "review":
+        focus = None
     return render_template("region.html", code=code, area=area, gates=gates,
+                           leads=leads, focus=focus, summary=review(limgrave_notes()),
                            local=trails(found, code), nearby=nearby)
 
 

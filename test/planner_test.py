@@ -160,3 +160,58 @@ def test_unknown_and_invalid(client):
     assert b"No information yet" in client.get("/region/other").data
     record(client, "03")
     assert client.post("/check/03", data={"action": "maybe"}).status_code == 400
+
+
+def test_leave_limgrave(client):
+    from limgrave import review
+    warning, stops = review({})
+    assert "stop when your opponent yields" in warning
+    assert len(stops) == 3
+    warning, stops = review({"cave": "spared", "visitor": "absent", "flask": "got", "blade": "skip"})
+    assert "spared" in warning
+    assert len(stops) == 1
+    assert "backup shop" in stops[0][1]
+    warning, stops = review({"cave": "dead", "visitor": "got", "flask": "got", "blade": "skip"})
+    assert "ended" in warning
+    assert stops == []
+
+
+def test_limgrave_notes_and_reset(client):
+    from limgrave import leads
+    page = client.get("/region/01").get_data(as_text=True)
+    for key, lead in leads.items():
+        assert 'action="/limgrave/' + key + '"' in page
+        for source in lead["sources"].values():
+            assert source in page
+    saved = client.post("/limgrave/blade", data={"answer": "skip"})
+    assert saved.status_code == 303
+    assert saved.location.endswith("?focus=blade#lead-blade")
+    assert b"Skipped for now" in client.get("/region/01").data
+    client.post("/limgrave/blade", data={"answer": "open"})
+    assert b"Skipped for now" not in client.get("/region/01").data
+    client.post("/limgrave/visitor", data={"answer": "absent"})
+    assert b"No visitor?" in client.get("/region/01").data
+    client.post("/reset")
+    assert b"0 of 4 answered" in client.get("/region/01").data
+
+
+def test_cave_decision_follows_player(client):
+    client.post("/limgrave/cave", data={"answer": "spared"})
+    assert b"No information yet" in client.get("/region/11").data
+    assert b"Volcano Manor" not in client.get("/region/01").data
+    record(client, "03", "g09", "09", "10", "11")
+    assert b"extra assignment" in client.get("/region/11").data
+    client.post("/limgrave/cave", data={"answer": "dead"})
+    page = client.get("/region/11").data
+    assert b"other residents" in page and b"extra assignment" not in page
+    client.post("/undo", data={"last": "11"})
+    assert b"cave quest ended" in client.get("/region/01").data
+
+
+def test_invalid_limgrave_answers(client):
+    from limgrave import read_notes
+    assert read_notes("cave-spared.blade-dead.unknown-got.skip") == {"cave": "spared"}
+    assert client.post("/limgrave/blade", data={"answer": "spared"}).status_code == 400
+    assert client.post("/limgrave/other", data={"answer": "got"}).status_code == 400
+    assert client.post("/limgrave/cave").status_code == 400
+    assert b"0 of 4 answered" in client.get("/region/01").data

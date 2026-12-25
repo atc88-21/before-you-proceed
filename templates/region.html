@@ -10,10 +10,24 @@
     <div><span class="eyebrow">{% if area.inside %}{{ places[area.inside].name }} &nbsp; / &nbsp; Local area{% else %}Region notes{% endif %}</span>
     <h1>{{ area.name }}</h1></div>
   </div>
+  {% if code == '01' %}
+    {% include "limgrave.html" %}
+  {% endif %}
   {% if area.step %}
   <div class="decision">
     <h2>{{ area.title }}</h2>
     {% if code == '11' %}<p>Defeating this boss can end unfinished requests. Check on the residents first.</p>{% endif %}
+    {% if code == '11' and notes.get("cave") %}
+    <details>
+      <summary>Follow up on the Limgrave cave</summary>
+      {% if notes.cave == "spared" %}
+      <p>You spared the cave opponent. If they’re here, speak to them after the first manor request to check for an extra assignment.</p>
+      {% else %}
+      <p>You marked the cave opponent dead. They can’t give you their request. Check the other residents separately.</p>
+      {% endif %}
+      <p><a href="/region/01?focus=cave#lead-cave">Edit cave answer</a> · <a href="https://eldenring.wiki.gg/wiki/Letter_to_Patches" target="_blank" rel="noopener noreferrer">Guide (spoilers)</a></p>
+    </details>
+    {% endif %}
     <p class="saved" data-step="{{ area.step }}" hidden></p>
     <a href="/check/{{ code }}" class="primary">Check this decision →</a>
   </div>

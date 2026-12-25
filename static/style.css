@@ -143,3 +143,41 @@ footer.wrap { margin-top:46px; }
   .row { gap:8px; }
   .row a { font-size:14px; }
 }
+
+/* Limgrave checklist */
+.fieldbook > .row > h2 { margin:0; }
+.fieldbook > .row .eyebrow { text-align:right; letter-spacing:.06em; }
+.fieldbook > .note { margin:7px 0 17px; }
+.fieldbook summary { list-style:none; }
+.fieldbook summary::-webkit-details-marker { display:none; }
+.fieldbook summary::after { content:"+"; position:absolute; right:0; top:50%; transform:translateY(-50%); font:22px Georgia,serif; }
+.fieldbook details[open] > summary::after { content:""; width:11px; height:2px; background:currentColor; }
+.fieldbook summary { position:relative; padding:12px 34px 12px 0; }
+.departure,.lead { scroll-margin-top:14px; margin-bottom:11px; padding:0 20px; border-radius:7px; }
+.departure { color:#fff9e5; background:var(--ink); }
+.departure > summary { padding:15px 30px 15px 0; }
+.departure[open] { padding-bottom:17px; }
+.departure h3 { font-size:21px; margin-top:17px; }
+.departure ul { margin:9px 0; padding-left:19px; }
+.departure li { margin:7px 0; }
+.departure .note { color:#cddbd2; margin-bottom:0; }
+.departure .recap { margin-top:12px; }
+.lead { border:1px solid var(--line); background:#fffef8; }
+.lead[open] { border-color:#b3a174; }
+.lead-title { display:block; font:24px/1.2 Georgia,serif; margin:3px 0; }
+.entry { padding-bottom:16px; }
+.reveals { border-top:1px solid var(--line); }
+.reveals summary { font-size:15px; padding:9px 24px 9px 0; }
+.reveals summary::after { font-size:18px; }
+.entry fieldset { margin:17px 0 12px; }
+.mark { display:flex; flex-wrap:wrap; gap:8px; margin-top:9px; }
+.mark button { background:transparent; border:1px solid #a3aea5; color:var(--ink); border-radius:5px; padding:9px 14px; min-height:44px; font-size:15px; }
+.mark button[aria-pressed="true"] { background:var(--ink); color:white; border-color:var(--ink); }
+.mark button:hover { outline:2px solid #ad8c4c; outline-offset:1px; }
+@media(max-width:540px) {
+  .fieldbook > .row { flex-direction:column; align-items:flex-start; gap:6px; }
+  .fieldbook > .row > h2 { font-size:24px; }
+  .lead,.departure { padding-left:15px; padding-right:15px; }
+  .lead-title { font-size:21px; }
+  .mark button { flex-grow:1; padding:8px 10px; margin:3px 3px 0 0; }
+}

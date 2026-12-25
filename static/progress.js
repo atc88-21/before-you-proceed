@@ -43,7 +43,7 @@ if (reset) {
   } catch {
     notice.hidden = false;
   }
-  document.getElementById("reset").hidden = reset.dataset.start === "1" && !hasChecks;
+  document.getElementById("reset").hidden = reset.dataset.start === "1" && reset.dataset.notes === "0" && !hasChecks;
   reset.addEventListener("submit", function (event) {
     if (!confirm("Clear all discoveries and saved answers in this planner?")) {
       event.preventDefault();
@@ -61,5 +61,5 @@ if (reset) {
 restoreProgress();
 window.addEventListener("pageshow", function (event) {
   // Recheck the current route after back navigation without submitting a form again.
-  if (event.persisted) window.location.replace(window.location.pathname);
+  if (event.persisted) window.location.replace(window.location.pathname + window.location.search);
 });

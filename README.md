@@ -2,30 +2,33 @@
 
 An unofficial Elden Ring field guide for people who like finding things on their own. The planner starts in Limgrave. A player can ask for one clue, leave a destination hidden, or mark a place they have reached. Selected decisions have a separate check for missable rewards and quest steps.
 
-## Run on a Mac
+## Check Limgrave first
 
-Unzip the download in Downloads. If another Flask app is using port 5050, stop it with Control+C in its Terminal window. If you have the course environment, paste the block below. Each command runs only if the preceding one succeeds.
+On the Limgrave page, try **Ready to leave Limgrave?** before marking anything. A cave decision is different from an optional detour. The advice tells you which action matters. You can open a hint, check weapon requirements or look up the exact route separately.
+
+- Record how the cave fight ended. When you discover the mountain residence, the same answer changes its follow-up note.
+- If a nighttime visitor is missing, select **No visitor** for a second way to get the item.
+- Try **Skip** on either optional pickup and review the remaining stops. Select **Still looking** to bring it back.
+- The list covers four examples, not every quest. Leaving the region does not automatically fail these quests. The guide links on each card may contain spoilers.
+
+## Run locally
+
+Clone or download the repository and open Terminal in the folder containing `app.py` and `requirements.txt`. Install Anaconda or Miniconda if needed. For a new environment, run:
 
 ```sh
-cd ~/Downloads/Before-You-Proceed-Discovery &&
-conda activate my-first-app-env &&
-python -m pytest test/planner_test.py &&
+conda create -n proceed-env python=3.11
+conda activate proceed-env
+python -m pip install -r requirements.txt
+```
+
+On later visits, activate the environment again. Run these commands from the project folder:
+
+```sh
+python -m pytest
 python -m flask --app app run --port 5050
 ```
 
-Open [the planner](http://127.0.0.1:5050). Keep Terminal running while you use the site. Press Control+C to stop it. If the folder is elsewhere, change the first line to its actual location.
-
-For a fresh environment, open Terminal in the extracted project folder and use this block instead.
-
-```sh
-conda create -n proceed-env python=3.11 &&
-conda activate proceed-env &&
-python -m pip install -r requirements.txt &&
-python -m pytest test/planner_test.py &&
-python -m flask --app app run --port 5050
-```
-
-There are no API keys or accounts. The app and artwork run locally. Guide links open external websites that may contain spoilers.
+Open [the planner](http://127.0.0.1:5050). Leave Terminal open and stop the server with Control+C when finished. If the port is busy, stop the previous server first. No API keys, accounts or environment variables are needed. The app and illustrations run locally. External guide links require internet access.
 
 ## Try the first few minutes
 
@@ -42,6 +45,7 @@ There are no API keys or accounts. The app and artwork run locally. Guide links 
 - `places.py` lists the 16 locations, route clues, travel requirements and guide links. Large regions appear on the home page. Five local areas have their own pages within a region.
 - `discovery.py` checks the route history in order. A destination may need an earlier region, a travel milestone, or both. Two directions to the same underground area share one entry.
 - `app.py` uses Flask to display the available cards, record discoveries and evaluate decisions. An unreached location has no usable direct link. Opening a clue sends no form until the player confirms.
+- `limgrave.py` holds four starting leads and their guide links. Flask stores selected answers as short codes in the `byp_limgrave` cookie. Undoing a discovery leaves these answers alone. Reset progress clears them.
 - `checkpoints.py` covers two individual rewards and one set of optional requests. Two regions refer to the same pickup, so updating it in one updates the other.
 - `templates/` and `static/` provide the views, browser checklist, styles and original illustrations. Names and art for undiscovered regions stay out of the starting page. Optional hints and links on later pages can contain spoilers in the HTML source.
 - `test/planner_test.py` checks the opening, prerequisites, undo, reset, hidden destinations and decision results. The included GitHub workflow runs these tests on pushes and pull requests when installed in a repository with Actions enabled.
@@ -54,7 +58,7 @@ You mark what you have reached. The planner cannot read a game save. It models s
 
 ## Contributions and sources
 
-Anthony Castiello proposed the planner, defined the two mystery cards and nested locations, suggested the manor warning from his first playthrough, and specified optional reveals and memory across regions. His Colab trial identified an ambiguous instruction and a missing hint. ChatGPT researched the linked guides and wrote the Python implementation, templates, browser logic, styles, illustrations, tests and documentation. The workflow follows the earlier [course project](https://github.com/atc88-21/my-first-app).
+Anthony Castiello proposed the region readiness check and the planner, defined the two mystery cards and nested locations, suggested the manor warning from his first playthrough, and specified optional reveals and memory across regions. His Colab trial identified an ambiguous instruction and a missing hint. ChatGPT researched the linked guides and wrote the Python implementation, templates, browser logic, styles, illustrations, tests and documentation. ChatGPT also wrote the Limgrave extension after Anthony found the opening area too empty. Sources appear with each entry. The workflow follows the earlier [course project](https://github.com/atc88-21/my-first-app).
 
 Technical references include the [Flask quickstart](https://flask.palletsprojects.com/en/stable/quickstart/) and [MDN on local storage](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage).
 
