@@ -1,0 +1,117 @@
+id|area|place|name|kind|hint|guide
+kit|West Limgrave|Church of Elleh|Crafting Kit|Tool|Buy it from Merchant Kalé by the fire. It unlocks item crafting.|kale
+torch|West Limgrave|Church of Elleh|Torch|Tool|Buy one from Kalé before heading into the nearby caves.|kale
+scope|West Limgrave|Church of Elleh|Telescope|Tool|Check Kalé’s shop for a handheld telescope.|kale
+bell|West Limgrave|Church of Elleh|Spirit Calling Bell|Key item|After getting Torrent, return at night and speak to Renna. If she has left, check the Twin Maiden Husks at Roundtable Hold.|bell
+wolves|West Limgrave|Church of Elleh|Lone Wolf Ashes|Spirit ashes|Accept Renna’s gift alongside the bell. The Twin Maiden Husks also sell these if you missed her.|renna
+snap|West Limgrave|Church of Elleh|Finger Snap|Gesture|Hear the howl at Mistwood Ruins, then ask Kalé about it.|blaidd
+map-west|West Limgrave|Gatefront Ruins|Map: Limgrave, West|Key item|Look for the tall stone marker on the main road through the camp.|gate
+whistle|West Limgrave|Gatefront Ruins|Spectral Steed Whistle|Key item|Rest at Gatefront and accept Melina’s accord when she appears. She can also meet you at other sites of grace.|eip
+knife|West Limgrave|Gatefront Ruins|Whetstone Knife|Key item|Find the stairs down into the camp cellar. Open the chest behind the door.|gate
+stomp|West Limgrave|Gatefront Ruins|Ash of War: Storm Stomp|Ash of War|Check the same cellar chest as the Whetstone Knife.|gate
+flail|West Limgrave|Gatefront Ruins|Flail|Weapon|Open the back of the carriage closest to Agheel Lake North.|gate
+sword|West Limgrave|Gatefront Ruins|Lordsworn’s Greatsword|Weapon|Open the carriage chest on the Stormgate side of the camp.|gate
+halberd|West Limgrave|The First Step|Golden Halberd|Weapon|Defeat the mounted Tree Sentinel between the starting grace and the church. You can come back later.|bosses
+bravo|West Limgrave|The First Step|Bravo!|Gesture|After speaking with Finger Reader Enia at Roundtable Hold, check where Varré stood for his message. Read it to learn the gesture.|varre
+flame|West Limgrave|Groveside Cave|Flamedrake Talisman|Talisman|Enter the cave north of the church. Defeat the Beastman of Farum Azula beyond the wolves.|bosses
+hello|West Limgrave|Stormfoot Catacombs|Prattling Pate “Hello”|Tool|Disable the first fire pillar by hitting it, then look behind it.|stormfoot
+nobles|West Limgrave|Stormfoot Catacombs|Wandering Noble Ashes|Spirit ashes|Check the body in the dead end guarded by imps above the fire traps.|nobles
+sorcerer|West Limgrave|Stormfoot Catacombs|Noble Sorcerer Ashes|Spirit ashes|Pull the lever to open the boss door and defeat the Erdtree Burial Watchdog.|stormfoot
+stamp|West Limgrave|Western beach|Ash of War: Stamp (Sweep)|Ash of War|Watch the glowing tracks in the sand by the water. Strike just ahead of the moving footprints.|eip
+broad|West Limgrave|Western beach|Broadsword|Weapon|Find the nomadic merchant southeast of Coastal Cave, under the rock overhang.|coast
+armor-book|West Limgrave|Western beach|Armorer’s Cookbook [2]|Cookbook|Buy this from the merchant on the beach southeast of Coastal Cave.|coast
+needle|West Limgrave|Coastal Cave|Sewing Needle|Key item|Defeat the Demi-Human Chiefs. Keep this checked even after returning the needle to Boc.|boc
+tools|West Limgrave|Coastal Cave|Tailoring Tools|Key item|Defeat both Demi-Human Chiefs in the cave on the western shore.|bosses
+grave-seed|West Limgrave|Fringefolk Hero’s Grave|Golden Seed|Upgrade|Use two Stonesword Keys at the Stranded Graveyard seal and defeat the Ulcerated Tree Spirit at the bottom.|grave
+oleg|West Limgrave|Fringefolk Hero’s Grave|Banished Knight Oleg|Spirit ashes|Beat the Ulcerated Tree Spirit. This summon comes with the Golden Seed.|grave
+favor|West Limgrave|Fringefolk Hero’s Grave|Erdtree’s Favor|Talisman|Drop off the narrow chariot ramp to the lower passage. Follow the path to the altar across the bridge. Watch for two Grafted Scions.|grave
+seal|West Limgrave|Fringefolk Hero’s Grave|Dragon Communion Seal|Weapon|At the fork in the chariot route, take the uphill path and defeat the spectral Banished Knight in the room at the end.|grave
+bow|West Limgrave|Fringefolk Hero’s Grave|Erdtree Greatbow|Weapon|Reach the ledge overlooking the chariot track. Shoot a hanging pot so it falls onto the chariot and destroys it.|grave
+heart|Agheel Lake|Agheel Lake|Dragon Heart|Key item|Defeat Flying Dragon Agheel in the lake. This entry counts this dragon’s heart only.|bosses
+thrust|Agheel Lake|Agheel Lake|Ash of War: Repeating Thrust|Ash of War|Return to the bridge at the north end of the lake at night and defeat the Night’s Cavalry.|eip
+roar|Agheel Lake|Limgrave Tunnels|Roar Medallion|Talisman|Enter the mine at the northwest edge of the lake. Defeat the Stonedigger Troll.|bosses
+twinblade|Agheel Lake|Dragon-Burnt Ruins|Twinblade|Weapon|Jump the wall around the southern courtyard with Torrent. Take the stairs to the chest. The other cellar with rats has a trap.|eip
+lake-key|Agheel Lake|Dragon-Burnt Ruins|Stonesword Key|Key item|Search the body inside the small ruined tower above ground.|eip
+greataxe|Agheel Lake|Waypoint Ruins road|Greataxe|Weapon|Stop the two trolls pulling a carriage by attacking one. Open the chest in the back.|eip
+nod|Agheel Lake|Waypoint Ruins Cellar|Nod in Thought|Gesture|Defeat Mad Pumpkin Head in the cellar. Agree to study under Sellen and finish your conversation.|nod
+royal-scroll|Agheel Lake|Ruined camp southeast of Agheel Lake South|Royal House Scroll|Key item|Use the cliffs behind the eastern ruin to climb onto it. Search the body on the ledge. You can give the scroll to Sellen or another teacher.|scroll
+fang|Agheel Lake|Forlorn Hound Evergaol|Bloodhound’s Fang|Weapon|Defeat Bloodhound Knight Darriwil in the circular arena south of the lake. Blaidd’s help is optional.|blaidd
+somber|Agheel Lake|Forlorn Hound Evergaol|Somber Smithing Stone [2]|Upgrade|After meeting Blaidd and defeating Darriwil, speak to Blaidd outside the arena for his reward.|blaidd
+reduvia|Murkwater|Murkwater ravine|Reduvia|Weapon|Follow the stream north from Agheel Lake. Defeat Bloody Finger Nerijus near the cave entrance.|yura
+garb|Murkwater|Murkwater Cave|Cloth Garb|Armor|Open the chest in the boss chamber. Be ready to stop fighting when Patches surrenders.|patch-gear
+pants|Murkwater|Murkwater Cave|Cloth Trousers|Armor|These are in the same chest as the Cloth Garb in Patches’ chamber.|patch-gear
+engvall|Murkwater|Murkwater Catacombs|Banished Knight Engvall Ashes|Spirit ashes|Follow the ravine to the catacombs. Defeat the Grave Warden Duelist inside.|bosses
+shamshir|Murkwater|Highroad Cave|Shamshir|Weapon|Climb down toward the waterfall. Search the body on the broken platform surrounded by bats.|shamshir
+dancer|Murkwater|Highroad Cave|Blue Dancer Charm|Talisman|Continue through the cave past the falls and defeat the Guardian Golem.|bosses
+hill-seed|Stormhill|Stormhill Shack|Golden Seed|Upgrade|On the road uphill from Stormgate, stop at the little glowing tree before the shack.|stormhill
+hill-key|Stormhill|Stormhill Shack|Stonesword Key|Key item|Check the corpse on the wooden platform near the shack.|shack
+sitting|Stormhill|Stormhill Shack|Sitting Sideways|Gesture|Speak with Roderika more than once. If she has moved, check with her by the grace in Roundtable Hold.|roderika
+jelly|Stormhill|Stormhill Shack|Spirit Jellyfish Ashes|Spirit ashes|Speak to Roderika repeatedly while she is at the shack.|shack
+strength|Stormhill|Stormhill Shack|Strength-knot Crystal Tear|Crystal tear|Ride northeast toward a troll west of Warmaster’s Shack. Look in the bowl on the cliff behind it.|strength
+tail|Stormhill|Stormhill Evergaol|Aspects of the Crucible: Tail|Incantation|Enter the evergaol west of the road from Stormgate. Defeat the Crucible Knight.|bosses
+bones|Stormhill|Warmaster’s Shack|Bone Peddler’s Bell Bearing|Key item|Pass time until night, rest again and return to the merchant’s spot. Defeat the Bell Bearing Hunter.|bosses
+bird|Stormhill|Warmaster’s Shack|Blue-Feathered Branchsword|Talisman|Search the ruins southeast of the shack at night. Defeat the Deathbird.|bosses
+shield|Stormhill|Soldier camp west of Deathtouched Catacombs|Beast Crest Heater Shield|Shield|Open the chest in the northern part of the camp.|eip
+lance|Stormhill|Soldier camp west of Deathtouched Catacombs|Lance|Weapon|Jump onto the roof of the ruined building in camp from the higher ground.|eip
+vow|Stormhill|Soldier camp west of Deathtouched Catacombs|Ash of War: Golden Vow|Ash of War|Defeat the mounted knight patrolling the hill above the camp.|eip
+mounted|Stormhill|Northern Stormhill|Lance Talisman|Talisman|Search inside the giant rib cage in the field northeast of Deathtouched Catacombs.|eip
+uchi|Stormhill|Deathtouched Catacombs|Uchigatana|Weapon|Go down the stairs, double back through the low side passage and follow it to a body hanging over a ledge.|uchi
+crimson|Stormhill|Deathtouched Catacombs|Assassin’s Crimson Dagger|Talisman|Defeat the Black Knife Assassin behind the boss door.|bosses
+root-cat|Stormhill|Deathtouched Catacombs|Deathroot|Key item|Open the chest at the back of the Black Knife Assassin’s room.|catacombs
+delight|Stormhill|Saintsbridge|Triumphant Delight|Gesture|On the hill west of the bridge, knock Alexander free from behind and speak to him.|alexander
+flesh|Stormhill|Saintsbridge|Exalted Flesh|Consumable|Talk to Alexander after freeing him. This entry is for his gift.|alexander
+pouch|Stormhill|Castle approach|Talisman Pouch|Upgrade|Defeat Margit, the Fell Omen on the approach to Stormveil Castle.|bosses
+fevor|East Limgrave|Broken arch near Mistwood|Fevor’s Cookbook [1]|Cookbook|Look among the graves just north of Kenneth Haight’s arch.|eip
+dagger|East Limgrave|Broken arch near Mistwood|Erdsteel Dagger|Weapon|After clearing Fort Haight, report back to Kenneth on the broken arch southwest of the Third Church.|kenneth
+physick|East Limgrave|Third Church of Marika|Flask of Wondrous Physick|Tool|Check the stone basin near the grace inside the ruined church.|eip
+tear|East Limgrave|Third Church of Marika|Crimson Crystal Tear|Crystal tear|Check the basin alongside the flask, then mix the tear at a grace.|eip
+sacred|East Limgrave|Third Church of Marika|Sacred Tear|Upgrade|Pick it up at the feet of the statue inside the church.|eip
+blade|East Limgrave|Third Church of Marika|Ash of War: Sacred Blade|Ash of War|Cross the river north of the church. Chase the scarab up the slope to the northeast near the spiritspring.|eip
+turtle|East Limgrave|Summonwater Village|Green Turtle Talisman|Talisman|Find the stairs near the turtles. Spend one Stonesword Key to reach the underground chest.|eip
+root-boat|East Limgrave|Summonwater Village|Deathroot|Key item|Defeat the Tibia Mariner in the flooded village. This is separate from the catacombs chest.|bosses
+militia|East Limgrave|Summonwater Village|Skeletal Militiaman Ashes|Spirit ashes|Defeat the Tibia Mariner to receive this summon along with Deathroot.|bosses
+cook3|East Limgrave|Summonwater Village|Nomadic Warrior’s Cookbook [3]|Cookbook|Buy this from the nomadic merchant on the road west of the village.|eip
+map-east|Mistwood|Mistwood road|Map: Limgrave, East|Key item|Follow the road south from the Third Church. Look beside the map monument in the woods.|eip
+axe|Mistwood|Mistwood Ruins|Axe Talisman|Talisman|Take the stairs near the sleeping bear in the ruins and open the cellar chest.|mistwood
+green|Mistwood|Minor Erdtree|Greenspill Crystal Tear|Crystal tear|Look in the basin at the base of the Minor Erdtree, east of Mistwood Ruins.|eip
+spiked|Mistwood|Minor Erdtree|Spiked Cracked Tear|Crystal tear|Check the same basin as the Greenspill Crystal Tear.|eip
+slam|Mistwood|Minor Erdtree|Ash of War: Ground Slam|Ash of War|Ride southwest from the tree toward the road and catch the scarab.|eip
+fort-seed|Mistwood|Fort Haight|Golden Seed|Upgrade|Look under the small golden tree outside the fort entrance.|fort
+blood|Mistwood|Fort Haight|Ash of War: Bloody Slash|Ash of War|Climb to the ramparts and defeat the knight using blood attacks.|fort
+medallion|Mistwood|Fort Haight|Dectus Medallion (Left)|Key item|Find the ladder inside the tower on the ramparts, climb it and open the chest.|fort
+cook6|Mistwood|Fort Haight|Nomadic Warrior’s Cookbook [6]|Cookbook|Search the room off the courtyard on the lower level before taking the stairs.|fort
+irina-letter|Weeping Peninsula|Bridge of Sacrifice|Irina’s Letter|Key item|Just south of the bridge, speak to Irina beside the road and agree to take her letter.|irina
+morning-star|Weeping Peninsula|Wrecked carriage|Morning Star|Weapon|Look in the chest at the back of the stranded carriage on the road south from the bridge.|peninsula
+mighty|Weeping Peninsula|Road to Castle Morne|Ash of War: Mighty Shot|Ash of War|Catch the scarab along the road between the wrecked carriage and the Castle Morne Rampart grace.|peninsula
+night-flail|Weeping Peninsula|Castle Morne Rampart|Nightrider Flail|Weapon|Return to the road by the rampart grace at night and defeat the mounted Night’s Cavalry.|peninsula
+barricade|Weeping Peninsula|Castle Morne Rampart|Ash of War: Barricade Shield|Ash of War|Defeat the Night’s Cavalry on the road near the grace after nightfall. Check for the ash separately from the flail.|peninsula
+morne-pot|Weeping Peninsula|Castle Morne Rampart|Cracked Pot|Tool|Check the nomadic merchant’s stock near the rampart grace.|road
+morne-key|Weeping Peninsula|Castle Morne Rampart|Stonesword Key|Key item|Buy this key from the nomadic merchant near the grace.|road
+map-south|Weeping Peninsula|Road to Castle Morne|Map: Weeping Peninsula|Key item|Follow the road south through the rampart and check the stone marker. Watch for incoming arrows.|road
+south-seed|Weeping Peninsula|Road to Castle Morne|Golden Seed|Upgrade|Look for a glowing sapling up on the rocks to your right as you ride south past the map marker.|road
+rise-memory|Weeping Peninsula|Oridys’s Rise|Memory Stone|Upgrade|Read the riddle at the entrance. Search behind the book, in the bushes by the steps and for ripples in the pond. Open the chest upstairs.|rise
+callu-tear|Weeping Peninsula|Callu Baptismal Church|Sacred Tear|Upgrade|Search the church by the Ailing Village. Watch for rats near the statue.|peninsula
+frenzy|Weeping Peninsula|Callu Baptismal Church|The Flame of Frenzy|Incantation|Search the body inside the church near the rats. This spell is a separate pickup from the Sacred Tear.|peninsula
+crest-wood|Weeping Peninsula|Ailing Village|Flame Crest Wooden Shield|Shield|Search the houses in the village near Callu Baptismal Church.|peninsula
+queen-staff|Weeping Peninsula|Demi-Human Forest Ruins|Demi-Human Queen’s Staff|Weapon|Defeat the Demi-Human Queen inside the ruins. Check for the staff and spell separately.|queen
+crystal-burst|Weeping Peninsula|Demi-Human Forest Ruins|Crystal Burst|Sorcery|Check your sorceries after defeating the Demi-Human Queen in the ruins.|queen
+guilty|Weeping Peninsula|Demi-Human Forest Ruins|Shield of the Guilty|Shield|Use Torrent to jump over the lower wall on the south side of the ruins. Take the stairs down to a chest.|peninsula
+faith-knot|Weeping Peninsula|Demi-Human Forest Ruins outskirts|Faith-knot Crystal Tear|Crystal tear|Look for a clearing guarded by large flowers northwest of the queen’s room.|peninsula
+opaline|Weeping Peninsula|Minor Erdtree|Opaline Bubbletear|Crystal tear|Defeat the Erdtree Avatar at the peninsula’s Minor Erdtree. Look for this tear among the two rewards.|peninsula
+crimsonburst|Weeping Peninsula|Minor Erdtree|Crimsonburst Crystal Tear|Crystal tear|Check your Physick options after defeating the Erdtree Avatar on the peninsula.|peninsula
+pilgrim-tear|Weeping Peninsula|Church of Pilgrimage|Sacred Tear|Upgrade|Look at the foot of the statue inside the church on the northern cliffs.|tears
+gilded-shield|Weeping Peninsula|Church of Pilgrimage|Gilded Iron Shield|Shield|Search the gravestones west of the church.|peninsula
+winged|Weeping Peninsula|Tombsward Ruins|Winged Scythe|Weapon|Head down the stairs in the ruins. Get past the guards and open the chest beyond the door.|peninsula
+divine|Weeping Peninsula|Tombsward Ruins outskirts|Divine Fortification|Incantation|Look for a scarab on the broken stonework southwest of the ruins.|peninsula
+scarseal|Weeping Peninsula|Weeping Evergaol|Radagon’s Scarseal|Talisman|Use a Stonesword Key at the evergaol west of Tombsward Ruins. Defeat the Ancient Hero of Zamor.|peninsula
+fourth-tear|Weeping Peninsula|Fourth Church of Marika|Sacred Tear|Upgrade|Find the statue inside the ruined church on the western side of the peninsula.|tears
+ambush|Weeping Peninsula|Witchbane Ruins|Ambush Shard|Sorcery|Descend the stairs in the poison-covered ruins southwest of the Fourth Church. Collect the spell without striking the prisoner.|peninsula
+lantern|Weeping Peninsula|Isolated Merchant’s Shack|Lantern|Tool|Visit the isolated merchant on the western side of the peninsula. The lantern costs 1,800 runes.|isolated
+zwei|Weeping Peninsula|Isolated Merchant’s Shack|Zweihander|Weapon|The isolated merchant in the west sells this sword for 3,500 runes.|isolated
+claymore|Weeping Peninsula|Castle Morne courtyard|Claymore|Weapon|Climb the heap by the fire in the courtyard. Enter the room behind it and check the chest to your left.|morne
+steel-wire|Weeping Peninsula|Castle Morne ramparts|Steel-Wire Torch|Tool|Climb the ladder beyond the Claymore room and search the upper walkway where the two sides are fighting.|morne
+edgar-twig|Weeping Peninsula|Castle Morne tower|Sacrificial Twig|Talisman|Meet Edgar on the tower above the courtyard. Check for his gift during your conversation.|irina
+castle-key|Weeping Peninsula|Behind the Castle|Stonesword Key|Key item|From the grace, descend toward the buildings along the wall and check the wooden platform below.|morne
+twin-talisman|Weeping Peninsula|Castle Morne tower chest|Twinblade Talisman|Talisman|Beyond the Behind the Castle grace, climb the ladder on the northwest tower and open the chest at the top.|morne
+whip|Weeping Peninsula|Castle Morne gaol|Whip|Weapon|Drop through the opening in the roof using the beams. Search the room with rats before the Beside the Rampart Gaol grace.|morne
+grafted|Weeping Peninsula|Castle Morne beach|Grafted Blade Greatsword|Weapon|Defeat the Leonine Misbegotten on the beach below Castle Morne. Talk to Edgar on the ramparts first if you’re following the letter quest.|road
