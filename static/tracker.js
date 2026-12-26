@@ -1,12 +1,15 @@
-// ChatGPT wrote the browser code for checkboxes, filtering, notes and backups.
+// ChatGPT wrote the browser code for tracking, collection quantities, filters, notes and backups.
 const get = id => document.getElementById(id)
 const all = selector => Array.from(document.querySelectorAll(selector))
 const items = JSON.parse(get("catalog").textContent)
+const categories = JSON.parse(get("collection-types").textContent)
+const weaponClasses = Array.from(get("item-class").options, option => option.value)
+const maxQuantity = 999999
 const people = all("[data-person]")
 const areas = all("[data-area]").map(button => button.dataset.area)
 const kinds = Array.from(get("item-type").options, option => option.value)
 const storageKey = "before-you-proceed.limgrave.v1"
-let state = {version: 1, done: [], notes: {}, custom: []}
+let state = {version: 1, done: [], notes: {}, custom: [], quantities: {}}
 let area = "All areas"
 let filter = "All"
 let editing = null
@@ -29,6 +32,10 @@ function checkedBackup(text) {
         !short(item.hint, 500) || !areas.slice(1).includes(item.area) || !kinds.includes(item.kind)) {
       throw Error("Bad entry")
     }
+    if (item.weapon_class !== undefined &&
+        (item.kind !== "Weapon" || !weaponClasses.includes(item.weapon_class))) {
+      throw Error("Unknown weapon class")
+    }
     ids.add(item.id)
   }
   all("[data-action]").forEach(input => ids.add(input.dataset.action))
@@ -37,8 +44,22 @@ function checkedBackup(text) {
     if (!people.some(button => button.dataset.person === id) || !short(note, 1500)) throw Error("Bad note")
   }
   // Ignore extra fields, including any links supplied in a file.
-  const custom = data.custom.map(({id, name, area, place, kind, hint}) => ({id, name, area, place, kind, hint}))
-  return {version: 1, custom, done: [...new Set(data.done)], notes: data.notes}
+  const custom = data.custom.map(({id, name, area, place, kind, hint, weapon_class}) =>
+    ({id, name, area, place, kind, hint, weapon_class}))
+
+  // Older saves have no quantities. Each checked location starts at one.
+  const quantities = data.quantities === undefined ? {} : data.quantities
+  if (!quantities || typeof quantities !== "object" || Array.isArray(quantities)) {
+    throw Error("Invalid quantities")
+  }
+  const checked = items.concat(custom).filter(item => data.done.includes(item.id))
+  const keys = new Set(checked.map(findKey))
+  for (const [key, amount] of Object.entries(quantities)) {
+    if (!keys.has(key) || !Number.isInteger(amount) || amount < 0 || amount > maxQuantity) {
+      throw Error("Invalid quantity")
+    }
+  }
+  return {version: 1, custom, done: [...new Set(data.done)], notes: data.notes, quantities}
 }
 
 function storageWarning() {
@@ -64,6 +85,17 @@ function found(id) {
 
 // A pickup and its matching quest step both read the same ID.
 function mark(id, value) {
+  const item = items.concat(state.custom).find(entry => entry.id === id)
+  if (item && value !== found(id)) {
+    const key = findKey(item)
+    // Only manually changed totals need adjusting for another pickup.
+    if (key in state.quantities) {
+      const another = finds().some(entry => entry.id !== id && findKey(entry) === key)
+      if (!value && !another) delete state.quantities[key]
+      else if (value) state.quantities[key] = Math.min(maxQuantity, state.quantities[key] + 1)
+      else state.quantities[key] = Math.max(0, state.quantities[key] - 1)
+    }
+  }
   hintChoices.delete(id)
   state.done = state.done.filter(key => key !== id)
   if (value) state.done.push(id)
@@ -161,12 +193,15 @@ function showQuest(person) {
   }
 }
 
-function switchTab(quests) {
-  get("loot").hidden = quests
-  get("quests").hidden = !quests
-  get("loot-button").setAttribute("aria-pressed", !quests)
-  get("quest-button").setAttribute("aria-pressed", quests)
-  get("add").hidden = quests
+function switchTab(view) {
+  get("loot").hidden = view !== "loot"
+  get("quests").hidden = view !== "quests"
+  get("collection").hidden = view !== "collection"
+  get("loot-button").setAttribute("aria-pressed", view === "loot")
+  get("quest-button").setAttribute("aria-pressed", view === "quests")
+  get("collection-button").setAttribute("aria-pressed", view === "collection")
+  get("add").hidden = view !== "loot"
+  if (view === "collection") showCollection()
 }
 
 function goToNav() {
@@ -233,7 +268,7 @@ function makeRow(item) {
     link.hidden = false
     link.querySelector("span").textContent = item.quest || "Related · " + item.related
     link.onclick = () => {
-      switchTab(true)
+      switchTab("quests")
       showQuest(item.quest_id || item.related_id)
       get("people").querySelector('[aria-pressed="true"]').scrollIntoView({block: "nearest", inline: "nearest"})
       goToNav()
@@ -245,6 +280,200 @@ function makeRow(item) {
 // Match both apostrophe styles so "bloodhound's" works on any keyboard.
 function normalize(text) {
   return text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/['’]/g, "").trim()
+}
+
+// Collection uses the same checked IDs as loot and quests. Copies of an
+// item share a quantity, but each location still has its own checkmark.
+function findKey(item) {
+  return item.kind + "|" + normalize(item.name)
+}
+
+function finds() {
+  return items.concat(state.custom).filter(item => found(item.id))
+}
+
+function collectionRows() {
+  const rows = new Map()
+  for (const item of finds()) {
+    const key = findKey(item)
+    if (!rows.has(key)) {
+      rows.set(key, {key, name: item.name, type: categories[item.kind], pickups: []})
+    }
+    const row = rows.get(key)
+    row.pickups.push(item)
+    if (item.weapon_class && !row.weapon) row.weapon = item.weapon_class
+  }
+  return Array.from(rows.values()).sort((a, b) => a.name.localeCompare(b.name))
+}
+
+function quantityControls(element, row) {
+  const field = element.querySelector("input")
+  const minus = element.querySelector(".minus")
+  const plus = element.querySelector(".plus")
+  field.setAttribute("aria-label", "Quantity of " + row.name)
+  minus.setAttribute("aria-label", "Decrease " + row.name)
+  plus.setAttribute("aria-label", "Increase " + row.name)
+
+  function display() {
+    const amount = row.key in state.quantities ? state.quantities[row.key] : row.pickups.length
+    field.value = amount
+    minus.disabled = amount === 0
+    plus.disabled = amount === maxQuantity
+  }
+  function change(amount) {
+    if (Number.isInteger(amount) && amount >= 0 && amount <= maxQuantity) {
+      state.quantities[row.key] = amount
+      save()
+    }
+    display()
+  }
+  field.max = maxQuantity
+  field.onchange = () => change(field.valueAsNumber)
+  field.onkeydown = event => {
+    if (event.key === "Enter") field.blur()
+  }
+  minus.onclick = () => change(field.valueAsNumber - 1)
+  plus.onclick = () => change(field.valueAsNumber + 1)
+  display()
+}
+
+function makeFind(row) {
+  const entry = get("find-entry").content.firstElementChild.cloneNode(true)
+  entry.querySelector("strong").textContent = row.name
+  const places = entry.querySelector(".find-places")
+  const button = places.querySelector("button")
+  button.remove()
+  for (const item of row.pickups) {
+    const link = button.cloneNode(true)
+    link.querySelector("span").textContent = item.area + " · " + item.place
+    link.title = "Show this pickup in the loot tracker"
+    link.onclick = () => {
+      clearFilters()
+      area = item.area
+      get("search").value = item.name
+      showItems()
+      switchTab("loot")
+      const box = get("item-" + item.id)
+      box.scrollIntoView({block: "center"})
+      box.focus({preventScroll: true})
+    }
+    places.append(link)
+  }
+  quantityControls(entry, row)
+  return entry
+}
+
+function selectFindType(type) {
+  get("find-type").value = type
+  get("find-class").value = ""
+  for (const button of all("[data-find-type]")) {
+    button.setAttribute("aria-pressed", button.dataset.findType === type)
+  }
+  renderFinds()
+}
+
+// Only offer types and classes the player has discovered.
+function showCollection() {
+  const rows = collectionRows()
+  const type = get("find-type")
+  const weapon = get("find-class")
+  const previousType = type.value
+  const previousClass = weapon.value
+  get("find-types").textContent = ""
+  type.textContent = ""
+  for (const name of new Set(["All finds", "Weapons", ...Object.values(categories)])) {
+    const count = rows.filter(row => name === "All finds" || row.type === name).length
+    if (!count && name !== "All finds") continue
+    type.append(new Option(name + " · " + count, name))
+    const button = document.createElement("button")
+    button.dataset.findType = name
+    button.textContent = name
+    const number = document.createElement("small")
+    number.textContent = count
+    button.append(number)
+    button.onclick = () => selectFindType(name)
+    get("find-types").append(button)
+  }
+  weapon.textContent = ""
+  weapon.append(new Option("All weapon classes", ""))
+  const classes = rows.filter(row => row.type === "Weapons").map(weaponGroup)
+  for (const name of Array.from(new Set(classes)).sort()) weapon.append(new Option(name, name))
+  type.value = previousType
+  if (!type.value) type.value = "All finds"
+  selectFindType(type.value)
+  if (type.value === "Weapons" && classes.includes(previousClass)) {
+    weapon.value = previousClass
+    renderFinds()
+  }
+}
+
+function weaponGroup(row) {
+  return row.weapon || "Other weapons"
+}
+
+function renderFinds() {
+  const rows = collectionRows()
+  const query = normalize(get("find-search").value)
+  const type = get("find-type").value
+  const weapon = get("find-class")
+  weapon.hidden = type !== "Weapons" || weapon.options.length < 3
+  const groups = new Map()
+  let count = 0
+  for (const row of rows) {
+    if (type !== "All finds" && type !== row.type) continue
+    const isWeapon = row.type === "Weapons"
+    const group = isWeapon ? weaponGroup(row) : row.type
+    if (!weapon.hidden && weapon.value && group !== weapon.value) continue
+    const matches = row.pickups.some(item =>
+      normalize([row.name, group, row.type, item.kind, item.area, item.place].join(" ")).includes(query))
+    if (!matches) continue
+    if (!groups.has(group)) groups.set(group, [])
+    groups.get(group).push(row)
+    count++
+  }
+  const list = get("find-list")
+  list.textContent = ""
+  // Keep the weapon classes together at the top.
+  const weapons = []
+  const others = []
+  for (const name of Array.from(groups.keys()).sort()) {
+    if (groups.get(name)[0].type === "Weapons") weapons.push(name)
+    else others.push(name)
+  }
+  for (const name of weapons.concat(others)) {
+    const section = get("find-group").content.firstElementChild.cloneNode(true)
+    const entries = groups.get(name)
+    const symbol = weapons.includes(name) ? "sword-icon" : name === "Shields" ? "shield-icon" : "bag"
+    section.querySelector("use").setAttribute("href", "#" + symbol)
+    section.querySelector("h2").textContent = name
+    section.querySelector("small").textContent = entries.length === 1 ? "1 item" : entries.length + " items"
+    for (const row of entries) section.append(makeFind(row))
+    list.append(section)
+  }
+  get("find-count").textContent = count + (count === 1 ? " entry" : " entries")
+  get("find-reset").hidden = !query && type === "All finds"
+  get("quantity-help").hidden = !count
+  const empty = get("find-empty")
+  empty.hidden = count > 0
+  empty.querySelector("h2").textContent = rows.length ? "No matching finds" : "Your first find goes here"
+  empty.querySelector("p").textContent = rows.length
+    ? "Try a different name or clear the filters."
+    : "Check off loot, collect a quest reward or log an unlisted item as found."
+  get("browse-loot").hidden = rows.length > 0
+}
+
+get("find-type").onchange = () => selectFindType(get("find-type").value)
+get("find-class").onchange = renderFinds
+get("find-search").oninput = renderFinds
+get("find-reset").onclick = () => {
+  get("find-search").value = ""
+  selectFindType("All finds")
+}
+get("browse-loot").onclick = () => {
+  clearFilters()
+  showItems()
+  switchTab("loot")
+  goToNav()
 }
 
 function showItems() {
@@ -261,7 +490,7 @@ function showItems() {
     if (filter === "Found" && !found(item.id)) continue
     if (filter === "My entries" && item.url) continue
     // Keep known place searches useful without matching words from hidden clues.
-    const text = [item.name, item.area, item.kind].join(" ")
+    const text = [item.name, item.area, item.kind, item.weapon_class].join(" ")
     const knownPlace = query.length >= 3 && normalize(item.place).includes(query)
     if (!normalize(text).includes(query) && !knownPlace) continue
     const key = item.area
@@ -312,6 +541,8 @@ function editItem(item) {
   get("item-area").value = item ? item.area : (area === "All areas" ? areas[1] : area)
   get("item-place").value = item ? item.place : ""
   get("item-type").value = item ? item.kind : get("type").value || "Other"
+  get("class-label").hidden = get("item-type").value !== "Weapon"
+  get("item-class").value = item && item.weapon_class || ""
   get("item-note").value = item ? item.hint : ""
   get("found").checked = item ? found(item.id) : true
   get("remove").hidden = !item
@@ -330,6 +561,9 @@ get("entry").onsubmit = event => {
     kind: get("item-type").value,
     hint: get("item-note").value.trim()
   }
+  if (item.kind === "Weapon" && get("item-class").value) {
+    item.weapon_class = get("item-class").value
+  }
   if (!item.name || !item.place) return
   const listed = items.concat(state.custom).some(entry =>
     entry.id !== item.id && entry.area === item.area &&
@@ -338,9 +572,23 @@ get("entry").onsubmit = event => {
     get("duplicate").hidden = false
     return
   }
+  // Carry the total over when renaming a single personal entry.
+  let carry
+  if (editing && found(item.id) && findKey(editing) !== findKey(item)) {
+    const previous = finds().filter(entry => findKey(entry) === findKey(editing))
+    if (previous.length === 1) carry = state.quantities[findKey(editing)]
+    mark(item.id, false)
+  }
   if (editing) state.custom[state.custom.indexOf(editing)] = item
   else state.custom.push(item)
   mark(item.id, get("found").checked)
+  if (carry !== undefined && found(item.id)) {
+    const key = findKey(item)
+    const copies = finds().filter(entry => findKey(entry) === key).length
+    const total = (key in state.quantities ? state.quantities[key] : copies) - 1 + carry
+    state.quantities[key] = Math.max(0, Math.min(maxQuantity, total))
+    save()
+  }
   get("editor").close()
   clearFilters()
   filter = "My entries"
@@ -351,8 +599,9 @@ get("entry").onsubmit = event => {
 
 get("remove").onclick = () => {
   if (!editing || !confirm("Delete this personal entry?")) return
-  state.custom = state.custom.filter(item => item.id !== editing.id)
   mark(editing.id, false)
+  state.custom = state.custom.filter(item => item.id !== editing.id)
+  save()
   get("editor").close()
   updateProgress()
   showItems()
@@ -360,6 +609,9 @@ get("remove").onclick = () => {
 
 get("entry").oninput = () => { get("duplicate").hidden = true }
 get("item-area").onchange = suggestPlaces
+get("item-type").onchange = () => {
+  get("class-label").hidden = get("item-type").value !== "Weapon"
+}
 get("add").onclick = () => editItem(null)
 get("search").oninput = showItems
 get("type").onchange = showItems
@@ -367,8 +619,9 @@ get("clear").onclick = () => {
   clearFilters()
   showItems()
 }
-get("loot-button").onclick = () => switchTab(false)
-get("quest-button").onclick = () => switchTab(true)
+get("loot-button").onclick = () => switchTab("loot")
+get("quest-button").onclick = () => switchTab("quests")
+get("collection-button").onclick = () => switchTab("collection")
 for (const button of all(".close")) button.onclick = () => button.closest("dialog").close()
 for (const button of all(".filters button")) {
   button.onclick = () => {
@@ -395,7 +648,7 @@ for (const link of all("[data-jump]")) {
     clearFilters()
     get("search").value = item.name
     showItems()
-    switchTab(false)
+    switchTab("loot")
     goToNav()
   }
 }
@@ -437,6 +690,11 @@ get("file").onchange = async () => {
     save()
     clearFilters()
     refresh()
+    if (!get("collection").hidden) {
+      get("find-search").value = ""
+      get("find-type").value = "All finds"
+      showCollection()
+    }
     get("backup").close()
   } catch {
     get("message").textContent = "That file isn’t a valid Limgrave backup. Choose a JSON file downloaded here."

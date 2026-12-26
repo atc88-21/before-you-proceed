@@ -1,6 +1,6 @@
 id|area|place|name|kind|hint|guide
 kit|West Limgrave|Church of Elleh|Crafting Kit|Tool|Buy it from Merchant Kalé by the fire. It unlocks item crafting.|kale
-torch|West Limgrave|Church of Elleh|Torch|Tool|Buy one from Kalé before heading into the nearby caves.|kale
+torch|West Limgrave|Church of Elleh|Torch|Weapon|Buy one from Kalé before heading into the nearby caves.|kale
 scope|West Limgrave|Church of Elleh|Telescope|Tool|Check Kalé’s shop for a handheld telescope.|kale
 bell|West Limgrave|Church of Elleh|Spirit Calling Bell|Key item|After getting Torrent, return at night and speak to Renna. If she has left, check the Twin Maiden Husks at Roundtable Hold.|bell
 wolves|West Limgrave|Church of Elleh|Lone Wolf Ashes|Spirit ashes|Accept Renna’s gift alongside the bell. The Twin Maiden Husks also sell these if you missed her.|renna
@@ -109,7 +109,7 @@ ambush|Weeping Peninsula|Witchbane Ruins|Ambush Shard|Sorcery|Descend the stairs
 lantern|Weeping Peninsula|Isolated Merchant’s Shack|Lantern|Tool|Visit the isolated merchant on the western side of the peninsula. The lantern costs 1,800 runes.|isolated
 zwei|Weeping Peninsula|Isolated Merchant’s Shack|Zweihander|Weapon|The isolated merchant in the west sells this sword for 3,500 runes.|isolated
 claymore|Weeping Peninsula|Castle Morne courtyard|Claymore|Weapon|Climb the heap by the fire in the courtyard. Enter the room behind it and check the chest to your left.|morne
-steel-wire|Weeping Peninsula|Castle Morne ramparts|Steel-Wire Torch|Tool|Climb the ladder beyond the Claymore room and search the upper walkway where the two sides are fighting.|morne
+steel-wire|Weeping Peninsula|Castle Morne ramparts|Steel-Wire Torch|Weapon|Climb the ladder beyond the Claymore room and search the upper walkway where the two sides are fighting.|morne
 edgar-twig|Weeping Peninsula|Castle Morne tower|Sacrificial Twig|Talisman|Meet Edgar on the tower above the courtyard. Check for his gift during your conversation.|irina
 castle-key|Weeping Peninsula|Behind the Castle|Stonesword Key|Key item|From the grace, descend toward the buildings along the wall and check the wooden platform below.|morne
 twin-talisman|Weeping Peninsula|Castle Morne tower chest|Twinblade Talisman|Talisman|Beyond the Behind the Castle grace, climb the ladder on the northwest tower and open the chest at the top.|morne

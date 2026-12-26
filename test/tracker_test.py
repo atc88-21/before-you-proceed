@@ -181,3 +181,41 @@ def test_offline_edition_uses_the_same_data():
     assert "function showItems()" in page
     data = page.split('<script id="catalog" type="application/json">')[1].split("</script>")[0]
     assert json.loads(data) == load_catalog()["items"]
+
+
+def test_collection_controls():
+    page = app.test_client().get("/").get_data(as_text=True)
+    assert 'id="collection-button"' in page
+    assert 'id="collection" hidden' in page
+    assert 'id="find-search"' in page
+    assert 'type="number" value="1" min="0" step="1"' in page
+
+
+def test_collection_covers_every_type():
+    catalog = load_catalog()
+    groups = catalog["collection_types"]
+    assert set(groups) == set(catalog["kinds"])
+    assert groups["Tool"] == "Reusable items"
+    assert groups["Cookbook"] == groups["Key item"] == "Key items"
+    assert groups["Armor"] == "Armor"
+    assert groups["Shield"] == "Shields"
+
+
+def test_every_weapon_has_a_class():
+    from catalog import WEAPON_CLASSES
+
+    catalog = load_catalog()
+    weapons = {i["id"] for i in catalog["items"] if i["kind"] == "Weapon"}
+    assert set(WEAPON_CLASSES) == weapons
+    for item in catalog["items"]:
+        if item["kind"] == "Weapon":
+            assert item["weapon_class"] in catalog["weapon_classes"]
+        else:
+            assert "weapon_class" not in item
+
+
+def test_similar_sword_names_have_different_classes():
+    items = {item["id"]: item for item in load_catalog()["items"]}
+    assert items["grafted"]["weapon_class"] == "Colossal Sword"
+    assert items["claymore"]["weapon_class"] == "Greatsword"
+    assert items["fang"]["weapon_class"] == "Curved Greatsword"

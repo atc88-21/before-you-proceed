@@ -273,6 +273,64 @@ def connect_quests(by_id, records):
     return quests
 
 
+# ChatGPT grouped the equipment by pickup ID using the weapon
+# tables linked in the README. The name alone can be misleading.
+WEAPON_CLASSES = {
+    "bow": "Greatbow",
+    "broad": "Straight Sword",
+    "claymore": "Greatsword",
+    "dagger": "Dagger",
+    "fang": "Curved Greatsword",
+    "flail": "Flail",
+    "grafted": "Colossal Sword",
+    "greataxe": "Greataxe",
+    "halberd": "Halberd",
+    "lance": "Great Spear",
+    "morning-star": "Hammer",
+    "night-flail": "Flail",
+    "queen-staff": "Glintstone Staff",
+    "reduvia": "Dagger",
+    "seal": "Sacred Seal",
+    "shamshir": "Curved Sword",
+    "steel-wire": "Torch",
+    "sword": "Greatsword",
+    "torch": "Torch",
+    "twinblade": "Twinblade",
+    "uchi": "Katana",
+    "whip": "Whip",
+    "winged": "Reaper",
+    "zwei": "Colossal Sword",
+}
+
+# Keep detailed types in the loot tracker and use fewer groups in Collection.
+COLLECTION_TYPES = {
+    "Weapon": "Weapons",
+    "Armor": "Armor",
+    "Shield": "Shields",
+    "Talisman": "Talismans",
+    "Tool": "Reusable items",
+    "Key item": "Key items",
+    "Cookbook": "Key items",
+    "Consumable": "Consumables",
+    "Ash of War": "Spells & ashes",
+    "Incantation": "Spells & ashes",
+    "Sorcery": "Spells & ashes",
+    "Spirit ashes": "Spells & ashes",
+    "Crystal tear": "Upgrades",
+    "Upgrade": "Upgrades",
+    "Gesture": "Other",
+    "Other": "Other",
+}
+
+# A player can log weapons from outside the hand-picked list.
+EXTRA_WEAPON_CLASSES = [
+    "Axe", "Ballista", "Bow", "Claw", "Colossal Weapon", "Crossbow", "Fist",
+    "Great Hammer", "Heavy Thrusting Sword", "Light Bow", "Spear", "Thrusting Sword",
+    "Backhand Blade", "Beast Claw", "Great Katana", "Hand-to-Hand Arts",
+    "Light Greatsword", "Perfume Bottle", "Throwing Blade",
+]
+
+
 def load_catalog():
     """Load the checklist, add guide links and prepare choices for the filters."""
     path = Path(__file__).with_name("loot.csv")
@@ -289,6 +347,8 @@ def load_catalog():
         if item["area"] not in areas:
             areas.append(item["area"])
         kinds.add(item["kind"])
+        if item["kind"] == "Weapon":
+            item["weapon_class"] = WEAPON_CLASSES[item["id"]]
         item["url"] = GUIDES[item["guide"]]
         if item["id"] in ITEM_LORE:
             item["story"], item["lore_url"] = ITEM_LORE[item["id"]]
@@ -299,4 +359,8 @@ def load_catalog():
         by_id[item_id]["related_id"] = person
         by_id[item_id]["related"] = names[person]
 
-    return {"items": items, "quests": quests, "areas": areas, "kinds": sorted(kinds) + ["Other"]}
+    return {
+        "items": items, "quests": quests, "areas": areas, "kinds": sorted(kinds) + ["Other"],
+        "weapon_classes": sorted(set(WEAPON_CLASSES.values()) | set(EXTRA_WEAPON_CLASSES)),
+        "collection_types": COLLECTION_TYPES,
+    }

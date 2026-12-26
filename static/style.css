@@ -310,3 +310,61 @@ dialog .close {padding:6px}
   .coverage {margin:-12px 0 14px;font-size:13px}
   .stats {flex-wrap:wrap;gap:6px 10px}
 }
+
+/* The collection shows one editable total and the places it came from. */
+#find-types {max-height:calc(100vh - 115px);overflow:auto}
+#find-types button {min-height:42px;padding:10px 13px}
+#find-class {height:46px;max-width:50%}
+.find-summary {display:flex;align-items:center;flex-wrap:wrap;row-gap:8px;margin:24px 0 12px}
+.find-summary h2 {font-size:28px}
+.find-summary small {color:var(--muted);margin-left:12px}
+.find-summary .link {margin:0 0 0 auto}
+#quantity-help {font-size:14px;color:var(--muted);margin:-4px 0 20px;line-height:1.5}
+.find-row {display:flex;align-items:center;justify-content:space-between;padding:16px 22px;border-top:1px solid #e4e5da}
+.find-info {min-width:0;overflow-wrap:anywhere;margin-right:12px}
+.find-info strong {font-size:16px;line-height:1.4;font-weight:600}
+.find-places button {display:flex;gap:4px;max-width:100%;text-align:left;font-size:13px;font-weight:450;line-height:1.45;color:var(--muted);padding:4px 0 1px;overflow-wrap:anywhere}
+.find-places .icon {margin-left:3px;width:14px;height:14px}
+.find-places button:hover {color:var(--gold);text-decoration:underline}
+.quantity {display:flex;flex:none;align-items:center;background:var(--white);border:1px solid #cdd1c4;border-radius:8px}
+.quantity button {justify-content:center;width:38px;height:38px;font-size:21px;font-weight:500;border-radius:7px}
+.quantity button:hover:enabled {background:var(--soft);color:var(--pine)}
+.quantity button:disabled {cursor:default;opacity:.36}
+.quantity .icon {width:17px}
+.quantity input[type=number] {width:68px;border-radius:0;border-width:0 1px;margin:0;padding:5px 1px;background:transparent;font-size:16px;text-align:center;font-weight:600;appearance:textfield;-moz-appearance:textfield}
+.quantity input::-webkit-inner-spin-button,.quantity input::-webkit-outer-spin-button {-webkit-appearance:none;margin:0}
+#find-empty {background:var(--white);border:1px solid var(--edge);border-radius:10px;text-align:center;padding:40px 18px}
+#find-empty>.icon {width:38px;height:38px;color:var(--gold);margin:0 auto 12px}
+#find-empty p {margin:9px 0 0}
+#browse-loot {margin-top:18px}
+#editor {max-height:92vh}
+@media(max-width:780px) {
+  #find-types {display:none}
+  nav {gap:16px}
+  nav button[aria-pressed] {font-size:14px}
+  .find-summary {margin-top:16px}
+}
+@media(max-width:720px) {
+  nav {flex-wrap:wrap;justify-content:space-between;gap:0 7px;min-height:52px}
+  nav button[aria-pressed] {min-height:52px}
+  nav .primary {margin:9px 0 10px;width:100%;max-width:none;min-height:38px}
+}
+@media(max-width:560px) {
+  #find-class {height:43px;padding:6px;font-size:13px}
+  .find-summary h2 {font-size:22px}
+  .find-summary small {margin-left:4px;font-size:12px}
+  .find-summary .link {font-size:12px}
+  .find-row {padding:12px 13px}
+  .find-info strong {font-size:15px}
+  .find-places button {font-size:12px}
+  .quantity button {height:40px;width:34px}
+  .quantity input[type=number] {width:55px}
+  #quantity-help {font-size:13px;margin-bottom:14px}
+}
+@media(max-width:380px) {
+  .find-row {align-items:start;flex-direction:column}
+  .quantity {margin-top:9px}
+  .quantity button {width:44px}
+  .quantity input[type=number] {width:72px}
+  .find-summary .link {margin:0 0 0 auto;padding:5px 0}
+}

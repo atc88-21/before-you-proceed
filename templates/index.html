@@ -40,6 +40,7 @@
     <nav aria-label="Tracker">
       <button aria-pressed="true" id="loot-button">{{ icon('chest') }} Loot tracker</button>
       <button aria-pressed="false" id="quest-button">{{ icon('book') }} Quest log</button>
+      <button aria-pressed="false" id="collection-button">{{ icon('bag') }} Collection</button>
       <button class="primary" id="add">{{ icon('plus') }} Log unlisted item</button>
     </nav>
     <div class="view" id="loot">
@@ -75,6 +76,32 @@
           <h2>No matching items</h2>
           <p id="empty-text"></p>
           <button class="secondary" id="clear">Show all loot</button>
+        </div>
+      </section>
+    </div>
+    <div class="view" id="collection" hidden>
+      <aside>
+        <h2 class="eyebrow">Item type</h2>
+        <select class="compact-list" id="find-type" aria-label="Collection item type"></select>
+        <div id="find-types"></div>
+      </aside>
+      <section aria-label="Your collection">
+        <div class="tools">
+          <label class="search">{{ icon('magnify') }}<input type="search" id="find-search" aria-label="Search collection by name, class or location" placeholder="Search your finds" autocomplete="off"></label>
+          <select id="find-class" aria-label="Filter by class" hidden></select>
+        </div>
+        <div class="find-summary">
+          <h2>Your collection</h2>
+          <small id="find-count" role="status"></small>
+          <button class="link" id="find-reset" hidden>Clear filters</button>
+        </div>
+        <p id="quantity-help" hidden>Set how many you have now. Zero keeps your progress. Select a location to see the pickup.</p>
+        <div id="find-list"></div>
+        <div id="find-empty">
+          {{ icon('bag') }}
+          <h2></h2>
+          <p class="fine"></p>
+          <button class="secondary" id="browse-loot">Browse loot</button>
         </div>
       </section>
     </div>
@@ -143,6 +170,26 @@
 </main>
 <footer class="wrap">Unofficial Elden Ring tracker · {{ items|length }} selected pickups and {{ quests|length }} local questlines. You mark your own progress. Guide and lore links may reveal later events.</footer>
 
+<template id="find-group">
+  <section class="place">
+    <div class="heading"><svg class="icon" aria-hidden="true"><use/></svg><h2></h2><small></small></div>
+  </section>
+</template>
+<template id="find-entry">
+  <div class="find-row">
+    <div class="find-info">
+      <strong></strong>
+      <div class="find-places">
+        <button><span></span>{{ icon('arrow') }}</button>
+      </div>
+    </div>
+    <div class="quantity">
+      <button class="minus" type="button">−</button>
+      <input type="number" value="1" min="0" step="1" inputmode="numeric">
+      <button class="plus" type="button">{{ icon('plus') }}</button>
+    </div>
+  </div>
+</template>
 <template id="row">
   <div class="item">
     <input type="checkbox">
@@ -174,8 +221,14 @@
     <label>Item name<input id="item-name" required maxlength="80" pattern=".*\S.*" placeholder="Item name" autocomplete="off"></label>
     <div class="tools">
       <label>Area<select id="item-area">{% for area in areas %}<option>{{ area }}</option>{% endfor %}</select></label>
-      <label>Type<select id="item-type">{% for kind in kinds %}<option>{{ kind }}</option>{% endfor %}</select></label>
+      <label>Type<select id="item-type">{% for kind in kinds %}<option value="{{ kind }}">{{ "Reusable item" if kind == "Tool" else kind }}</option>{% endfor %}</select></label>
     </div>
+    <label hidden id="class-label">Weapon class (optional)
+      <select id="item-class">
+        <option value="">Unspecified</option>
+        {% for name in weapon_classes %}<option>{{ name }}</option>{% endfor %}
+      </select>
+    </label>
     <label>Location<input id="item-place" maxlength="80" list="locations" placeholder="Choose a location or type your own" required pattern=".*\S.*" autocomplete="off"></label>
     <datalist id="locations"></datalist>
     <p role="alert" id="duplicate" hidden>This pickup is already listed at that location. Check it off in the loot tracker.</p>
@@ -186,12 +239,13 @@
 </dialog>
 <dialog id="backup" aria-labelledby="backup-title">
   <div class="dialog-title"><h2 id="backup-title">Back up progress</h2><button type="button" class="close" aria-label="Close">{{ icon('close') }}</button></div>
-  <p>Progress stays in this browser. Download a copy to move your checklist, entries and quest notes to a different browser or the Flask app.</p>
+  <p>Progress stays in this browser. Download a copy to move your checklist, quantities, entries and quest notes to a different browser or the Flask app.</p>
   <button id="download" class="primary">Download backup</button>
   <button id="restore" class="secondary">Restore from file</button>
   <input type="file" hidden id="file" accept=".json,application/json">
   <p role="alert" id="message"></p>
 </dialog>
+<script id="collection-types" type="application/json">{{ collection_types|tojson }}</script>
 <script id="catalog" type="application/json">{{ items|tojson }}</script>
 <script src="/static/tracker.js"></script>
 </body>

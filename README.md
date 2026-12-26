@@ -1,6 +1,6 @@
 # Before You Proceed
 
-A loot and quest tracker for Limgrave and the Weeping Peninsula in Elden Ring. A player coming back after a few days can search a place, see what they missed and pick up a quest where they left off.
+A loot and quest tracker for Limgrave and the Weeping Peninsula in Elden Ring. A player coming back after a few days can search a place, see what they missed, check what they have and pick up a quest where they left off.
 
 ## What changed after trying the prototype
 
@@ -35,11 +35,22 @@ The app runs without a game account, API key or database. To make the optional o
 5. Use **Log unlisted item** only for a discovery missing from the list. Leave **Already found** unchecked for a future pickup. Use **My entries** to edit or remove it.
 6. Try **Irina & Edgar**. Completing the fight at Castle Morne leaves the Grafted Blade Greatsword unchecked until you confirm you collected it. If you already checked it off in the loot list, the quest skips that pickup. Finish the local steps to unlock an optional lead about Hyetta.
 
+7. Check off two Golden Seeds in different places. Open **Collection** and search for "Golden Seed". Both locations share one total. Set it to zero after you spend the seeds and check that both places are still marked as found in **Loot tracker**.
+8. In **Collection**, choose **Weapons** to see the classes you have found. Select a pickup location to return to the corresponding entry in **Loot tracker**.
+
+## How Collection works
+
+- Only checked items appear, including personal entries and rewards collected in **Quest log**. New quest instructions stay hidden. Search by name, class or location.
+- Weapons are grouped by class. Other finds use broader groups such as Armor, Key items and Reusable items. When logging a personal weapon, choose its class or leave it under Other weapons.
+- Use the plus and minus buttons or type a whole number to set the amount on hand. Use zero for a used or sold item. Uncheck the pickup in **Loot tracker** to correct an accidental discovery.
+- Each newly checked location adds one. If a drop contains several copies, adjust the total yourself. Unchecking the last location removes the entry and its saved total. Older backups start with one per checked location.
+- **Backup** includes your quantities. To keep them, restore in a version with the Collection tab.
+
 ## Coverage and progress
 
 - 116 selected pickups across six mainland areas (81) and the Weeping Peninsula (35). Coverage includes Castle Morne and the approach to Stormveil. The interior of Stormveil and some drops, shop items and consumables are outside the list. Area labels are for grouping nearby stops.
 - 13 local checklists for quests and encounters. Completion means you checked the listed local steps. Some characters continue their stories in other regions. Alternate paths and skipped meetings can change what is available, so use the notes field for exceptions.
-- The item total includes your custom entries. Two copies of the same item at different places count separately. A checked item means you obtained it at least once, even if you later used it.
+- The total at the top counts pickup locations including custom entries. Collection combines finds with the same type and name into one entry. A checked item means you obtained it at least once, even if you later used it.
 - You mark everything manually. The tracker cannot read a game save. It stores one playthrough in the current browser using local storage. Use the same address and port each time. Clearing site data can erase progress. The old discovery prototype has separate storage.
 - Use **Backup** → **Download backup** to save a JSON copy before changing devices, moving the HTML file or switching to the Flask app. In the new copy, choose **Backup** → **Restore from file** and select the JSON file. Confirm only if you want to replace the current progress. Never put a personal backup in a public repository.
 
@@ -47,7 +58,7 @@ The app runs without a game account, API key or database. To make the optional o
 
 In `catalog.py`, Python's `load_catalog()` reads `loot.csv`, checks for duplicate IDs and builds the area and item filters. `connect_quests()` matches pickup IDs to quest steps. For example, the sword and its pickup step both use `grafted`. The fight uses `leonine`. An optional discovery like Ambush Shard links to Sellen without completing a step.
 
-In `app.py`, Flask calls `load_catalog()` and passes the results to `templates/index.html`. The browser runs `static/tracker.js` to filter the list, reveal hints and save checkmarks, notes and personal entries. The offline copy runs that same JavaScript after Python has built the page.
+In `app.py`, Flask calls `load_catalog()` and passes the results to `templates/index.html`. Python also supplies the broad item groups and weapon classes. The browser runs `static/tracker.js` to filter the list, reveal hints, group checked pickups and save quantities, checkmarks, notes and personal entries. The offline copy runs that same JavaScript after Python has built the page.
 
 Run `python -m pytest` for the catalog, route and template checks in `test/tracker_test.py`. GitHub Actions runs the same checks on pushes and pull requests when enabled. Use the walkthrough above to check browser interactions.
 
@@ -66,6 +77,8 @@ The current tracker records equipment and quest progress. It doesn't calculate d
 
 ## Credits and references
 
-Anthony Castiello proposed Before You Proceed, tried the earlier versions, identified the empty starting area and chose the Limgrave checklist, personal entries and quest log as the first release. He also specified the one-step quest view, optional hints, lore links, the Weeping Peninsula expansion and the long-term build planner idea. ChatGPT researched the game guides, compiled the data, wrote the Python, HTML, JavaScript, CSS, artwork, tests and documentation, and adapted the test workflow from [the earlier course project](https://github.com/atc88-21/my-first-app).
+Anthony Castiello proposed Before You Proceed, tried the earlier versions, identified the empty starting area and chose the Limgrave checklist, personal entries and quest log as the first release. He also specified the one-step quest view, optional hints, lore links, the Weeping Peninsula expansion, the Collection view with editable amounts and the long-term build planner idea. ChatGPT researched the game guides, compiled the data, wrote the Python, HTML, JavaScript, CSS, artwork, tests and documentation, and adapted the test workflow from [the earlier course project](https://github.com/atc88-21/my-first-app).
+
+The weapon classes use [Eldenpedia’s armament index](https://eldenring.wiki.gg/wiki/Armaments) and [GameLudens’ weapon list](https://gameludens.com/tool/eldenring/en/weapons/). The broader groupings are organizational choices for this tracker.
 
 Open an item hint or a quest hint for the **Guide** or **Full guide** link. All 13 local questlines and 20 selected items also link to further reading from Eldenpedia, Lokey Lore or Kotaku. The Grafted Blade Greatsword links to [Lokey’s interpretation of the siege of Morne](https://lokeysouls.com/2024/05/17/fringefolk-rebellion/). The source list in `catalog.py` includes [EIP Gaming](https://eip.gg/elden-ring/guides/limgrave-walkthrough/), [Prima Games](https://primagames.com/gaming/all-limgrave-bosses-locations-and-drops-elden-ring-guide), [PowerPyx](https://www.powerpyx.com/elden-ring-weeping-peninsula-walkthrough/), Gamer Guides, Eldenpedia, Neoseeker, PC Gamer, Push Square and GamesRadar+. Guide and lore pages can reveal later events and require internet access. Game details are guide-based and have not been independently verified in a playthrough. This is an unofficial fan project.
