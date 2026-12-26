@@ -1,0 +1,252 @@
+<!doctype html>
+<!-- ChatGPT wrote this template for Anthony’s Limgrave tracker. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Limgrave & Weeping Peninsula · Before You Proceed</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+{% macro icon(key) -%}
+<svg class="icon" aria-hidden="true"><use href="#{{ key }}"/></svg>
+{%- endmacro %}
+{% include "icons.html" %}
+<header>
+  <div class="wrap top">
+    <div class="brand">{{ icon('compass') }} Before You Proceed</div>
+    <span id="status" role="status">Local progress</span>
+    <button class="outline" id="backups">{{ icon('save') }} Backup</button>
+  </div>
+</header>
+<main>
+  <div class="hero">
+    <div class="landscape"></div>
+    <div class="wrap">
+      <div class="eyebrow">Elden Ring &nbsp; / &nbsp; Field journal</div>
+      <h1>Limgrave</h1>
+      <p class="coverage">Including the Weeping Peninsula</p>
+      <div class="stats">
+        <span>{{ icon('chest') }}<b id="loot-count">0 / {{ items|length }}</b> items found</span>
+        <span>{{ icon('book') }}<b id="quest-count">0 / {{ quests|length }}</b> local quests done</span>
+      </div>
+      <progress id="progress" aria-label="Items found" value="0" max="{{ items|length }}"></progress>
+    </div>
+  </div>
+  <noscript>Turn on JavaScript to use the checklist and store progress.</noscript>
+  <p id="notice" class="wrap" role="alert" hidden></p>
+  <div class="wrap">
+    <nav aria-label="Tracker">
+      <button aria-pressed="true" id="loot-button">{{ icon('chest') }} Loot tracker</button>
+      <button aria-pressed="false" id="quest-button">{{ icon('book') }} Quest log</button>
+      <button aria-pressed="false" id="collection-button">{{ icon('bag') }} Collection</button>
+      <button class="primary" id="add">{{ icon('plus') }} Log unlisted item</button>
+    </nav>
+    <div class="view" id="loot">
+      <aside>
+        <h2 class="eyebrow">Area</h2>
+        <select class="compact-list" id="area-choice" aria-label="Choose an area">
+          {% for name in ['All areas'] + areas %}<option value="{{ name }}">{{ name }}</option>{% endfor %}
+        </select>
+        <div id="areas">
+          {% for name in ['All areas'] + areas %}
+          <button data-area="{{ name }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">
+            {{ icon(['map','chapel','water','cave','hill','tree','woods','castle'][loop.index0]) }}{{ name }}<small></small>
+          </button>
+          {% endfor %}
+        </div>
+      </aside>
+      <section aria-label="Items">
+        <div class="tools">
+          <label class="search">{{ icon('magnify') }}<input type="search" autocomplete="off" id="search" aria-label="Search items or locations" placeholder="Search items or locations"></label>
+          <select id="type" aria-label="Filter by item type">
+            <option value="">All types</option>
+            {% for kind in kinds %}<option>{{ kind }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="filters">
+          {% for text in ['All','Missing','Found','My entries'] %}
+          <button aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ text }}</button>
+          {% endfor %}
+          <small role="status" id="count"></small>
+        </div>
+        <div id="list"></div>
+        <div id="empty" hidden>
+          <h2>No matching items</h2>
+          <p id="empty-text"></p>
+          <button class="secondary" id="clear">Show all loot</button>
+        </div>
+      </section>
+    </div>
+    <div class="view" id="collection" hidden>
+      <aside>
+        <h2 class="eyebrow">Item type</h2>
+        <select class="compact-list" id="find-type" aria-label="Collection item type"></select>
+        <div id="find-types"></div>
+      </aside>
+      <section aria-label="Your collection">
+        <div class="tools">
+          <label class="search">{{ icon('magnify') }}<input type="search" id="find-search" aria-label="Search collection by name, class or location" placeholder="Search your finds" autocomplete="off"></label>
+          <select id="find-class" aria-label="Filter by class" hidden></select>
+        </div>
+        <div class="find-summary">
+          <h2>Your collection</h2>
+          <small id="find-count" role="status"></small>
+          <button class="link" id="find-reset" hidden>Clear filters</button>
+        </div>
+        <p id="quantity-help" hidden>Set how many you have now. Zero keeps your progress. Select a location to see the pickup.</p>
+        <div id="find-list"></div>
+        <div id="find-empty">
+          {{ icon('bag') }}
+          <h2></h2>
+          <p class="fine"></p>
+          <button class="secondary" id="browse-loot">Browse loot</button>
+        </div>
+      </section>
+    </div>
+    <div class="view" id="quests" hidden>
+      <aside>
+        <h2 class="eyebrow">Characters</h2>
+        <select class="compact-list" id="person-choice" aria-label="Choose a character">
+          {% for q in quests %}<option value="{{ q.id }}">{{ q.name }}</option>{% endfor %}
+        </select>
+        <div id="people">
+          {% for q in quests %}
+          <button data-person="{{ q.id }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ q.name }}<small></small></button>
+          {% endfor %}
+        </div>
+      </aside>
+      <section aria-label="Quest steps">
+        {% for q in quests %}
+        <article class="quest" id="q-{{ q.id }}" {% if not loop.first %}hidden{% endif %}>
+          <div class="quest-title">
+            <div><div class="eyebrow">{{ q.area|default("Limgrave") }} quest</div><h2>{{ q.name }}</h2></div>
+            <span class="quest-count"></span>
+          </div>
+          <div class="segments" aria-hidden="true">
+            {% for step in q.steps %}<span></span>{% endfor %}
+          </div>
+          <div class="step-zone" aria-live="polite">
+            {% for step in q.steps %}
+            <section class="step" data-action="{{ step.id }}" hidden>
+              <h3>Step {{ loop.index }} of {{ loop.length }}</h3>
+              <div class="directions" id="hint-{{ step.id }}" hidden>
+                <p>{{ step.description }}</p>
+                {% if step.item %}
+                <button class="link" data-jump="{{ step.id }}">{{ icon('link') }} Linked loot · {{ step.item }}</button>
+                {% endif %}
+                <a class="guide" href="{{ q.url }}" target="_blank" rel="noopener noreferrer">Full guide (spoilers) {{ icon('external') }}</a>
+              </div>
+            </section>
+            {% endfor %}
+            <div class="ending" hidden>
+              <h3>{{ icon('tick') }} {{ q.area|default("Limgrave") }} steps complete</h3>
+              {% if q.later %}
+              <details class="later">
+                <summary>Reveal where this story continues</summary>
+                <p>{{ q.later }}</p>
+                <a class="guide" href="{{ q.later_url }}" target="_blank" rel="noopener noreferrer">Next location guide (spoilers) {{ icon('external') }}</a>
+              </details>
+              {% endif %}
+              <p class="fine">Optional lore may reveal later events.</p>
+              <a class="story" href="{{ q.lore_url }}" target="_blank" rel="noopener noreferrer">{{ icon('book') }} {{ q.story }} {{ icon('external') }}</a>
+            </div>
+          </div>
+          <div class="step-actions">
+            <button class="reveal secondary" aria-expanded="false">{{ icon('eye') }}<span>Reveal hint</span></button>
+            <button class="complete primary">{{ icon('tick') }} Complete step</button>
+          </div>
+          <button class="undo" hidden></button>
+          <label class="notes">My notes
+            <textarea data-notes="{{ q.id }}" maxlength="1500" rows="2" placeholder="Where did you leave off?"></textarea>
+          </label>
+          <p class="fine">Each new hint stays hidden until you open it. Pickup steps share a checkmark with your loot list.</p>
+        </article>
+        {% endfor %}
+      </section>
+    </div>
+  </div>
+</main>
+<footer class="wrap">Unofficial Elden Ring tracker · {{ items|length }} selected pickups and {{ quests|length }} local questlines. You mark your own progress. Guide and lore links may reveal later events.</footer>
+
+<template id="find-group">
+  <section class="place">
+    <div class="heading"><svg class="icon" aria-hidden="true"><use/></svg><h2></h2><small></small></div>
+  </section>
+</template>
+<template id="find-entry">
+  <div class="find-row">
+    <div class="find-info">
+      <strong></strong>
+      <div class="find-places">
+        <button><span></span>{{ icon('arrow') }}</button>
+      </div>
+    </div>
+    <div class="quantity">
+      <button class="minus" type="button">−</button>
+      <input type="number" value="1" min="0" step="1" inputmode="numeric">
+      <button class="plus" type="button">{{ icon('plus') }}</button>
+    </div>
+  </div>
+</template>
+<template id="row">
+  <div class="item">
+    <input type="checkbox">
+    <div class="info">
+      <div class="name-line"><label></label><small></small></div>
+    </div>
+    <button class="peek" aria-expanded="false">{{ icon('eye') }}<span>Show hint</span></button>
+    <button class="edit" hidden>Edit</button>
+    <div class="item-hint" hidden>
+      <strong></strong>
+      <p></p>
+      <div class="references">
+        <a class="guide" target="_blank" rel="noopener noreferrer">Guide {{ icon('external') }}</a>
+        <button class="link" hidden>{{ icon('link') }}<span></span></button>
+        <a class="story" target="_blank" rel="noopener noreferrer" hidden>{{ icon('book') }}<span></span>{{ icon('external') }}</a>
+      </div>
+    </div>
+  </div>
+</template>
+<template id="location">
+  <section class="place">
+    <div class="heading">{{ icon('pin') }} <h2></h2><small></small></div>
+  </section>
+</template>
+<dialog id="editor" aria-labelledby="editor-title">
+  <form id="entry">
+    <div class="dialog-title"><h2 id="editor-title">Log unlisted item</h2><button type="button" class="close" aria-label="Cancel">{{ icon('close') }}</button></div>
+    <p id="log-help">Use this only for discoveries missing from the list. For a listed item, check the box beside its name.</p>
+    <label>Item name<input id="item-name" required maxlength="80" pattern=".*\S.*" placeholder="Item name" autocomplete="off"></label>
+    <div class="tools">
+      <label>Area<select id="item-area">{% for area in areas %}<option>{{ area }}</option>{% endfor %}</select></label>
+      <label>Type<select id="item-type">{% for kind in kinds %}<option value="{{ kind }}">{{ "Reusable item" if kind == "Tool" else kind }}</option>{% endfor %}</select></label>
+    </div>
+    <label hidden id="class-label">Weapon class (optional)
+      <select id="item-class">
+        <option value="">Unspecified</option>
+        {% for name in weapon_classes %}<option>{{ name }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Location<input id="item-place" maxlength="80" list="locations" placeholder="Choose a location or type your own" required pattern=".*\S.*" autocomplete="off"></label>
+    <datalist id="locations"></datalist>
+    <p role="alert" id="duplicate" hidden>This pickup is already listed at that location. Check it off in the loot tracker.</p>
+    <label>Notes (optional)<textarea id="item-note" rows="2" maxlength="500" placeholder="How do you get it?"></textarea></label>
+    <label class="check"><input id="found" type="checkbox"> Already found</label>
+    <div class="actions"><button id="remove" type="button">Delete entry</button><button class="primary">Save item</button></div>
+  </form>
+</dialog>
+<dialog id="backup" aria-labelledby="backup-title">
+  <div class="dialog-title"><h2 id="backup-title">Back up progress</h2><button type="button" class="close" aria-label="Close">{{ icon('close') }}</button></div>
+  <p>Progress stays in this browser. Download a copy to move your checklist, quantities, entries and quest notes to a different browser or the Flask app.</p>
+  <button id="download" class="primary">Download backup</button>
+  <button id="restore" class="secondary">Restore from file</button>
+  <input type="file" hidden id="file" accept=".json,application/json">
+  <p role="alert" id="message"></p>
+</dialog>
+<script id="collection-types" type="application/json">{{ collection_types|tojson }}</script>
+<script id="catalog" type="application/json">{{ items|tojson }}</script>
+<script src="/static/tracker.js"></script>
+</body>
+</html>

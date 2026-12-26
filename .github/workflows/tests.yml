@@ -1,5 +1,5 @@
-# ChatGPT adapted the earlier course workflow to run the planner tests.
-name: Planner tests
+# ChatGPT adapted the earlier course workflow to run the tracker tests.
+name: Limgrave tracker tests
 
 on: [push, pull_request]
 
